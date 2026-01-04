@@ -1,0 +1,218 @@
+:root {
+            --primary: #9370DB;
+            --primary-dark: #6C5CE7;
+            --secondary: #E6E6FA;
+            --bg: #F0F2F8;
+            --white: #ffffff;
+            --text: #2D3436;
+            --error: #FF7675;
+            --success: #55E6C1;
+            --shadow: 0 10px 30px rgba(147, 112, 219, 0.1);
+        }
+
+        /* Общие исправления для исключения багов верстки */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding-bottom: 90px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* Вкладки */
+        .tabs {
+            display: flex;
+            background: #e0e0e0;
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .word-item {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-left: 6px solid var(--secondary);
+        }
+
+        .word-item.priority {
+            border-left-color: var(--error);
+            background: #FFF9F9;
+        }
+
+        /* Поля ввода (FIX: Не вылезают за рамки) */
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 800;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        /* Тренировка */
+        .train-area {
+            perspective: 1000px;
+            height: 320px;
+            margin: 20px 0;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flashcard.is-flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 30px;
+            background: var(--white);
+            box-shadow: 0 15px 40px rgba(147, 112, 219, 0.15);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-back { transform: rotateY(180deg); background: #fdfbff; }
+
+        /* Импорт Excel */
+        .excel-dropzone {
+            border: 2px dashed var(--primary);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            background: #fcfaff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 25px;
+            border-top: 1px solid #eee;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: #b2bec3;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1;
+        }
+
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { font-size: 1.3rem; margin-bottom: 4px; display: block; }
+
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+ 
