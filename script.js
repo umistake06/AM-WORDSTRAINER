@@ -1,15 +1,20 @@
-/**
- * APP ENGINE: WordTrainer Final
- */
 const App = {
     words: JSON.parse(localStorage.getItem('wt_final_db')) || [],
     filter: 'all',
     session: [],
     sessionIdx: 0,
+    isShowingAnswer: false,
 
     init() {
         this.render();
         this.updateBadge();
+        
+        // Обработчик клика по карточке
+        document.getElementById('main-card').addEventListener('click', (e) => {
+            // Не реагируем на клик по кнопкам
+            if (e.target.classList.contains('btn')) return;
+            this.toggleCard();
+        });
     },
 
     switch(id, el) {
@@ -114,7 +119,7 @@ const App = {
         document.getElementById('badge-prio').innerText = this.words.filter(w => w.isPriority).length;
     },
 
-    // ТРЕНИРОВКА
+    // ТРЕНИРОВКА - БЕЗ АНИМАЦИИ
     startTrain() {
         const priorityList = this.words.filter(w => w.isPriority);
         this.session = priorityList.length > 0 ? priorityList : [...this.words];
@@ -127,6 +132,7 @@ const App = {
 
         this.session.sort(() => Math.random() - 0.5);
         this.sessionIdx = 0;
+        this.isShowingAnswer = false;
         this.updateCard();
     },
 
@@ -137,10 +143,37 @@ const App = {
             return;
         }
         const w = this.session[this.sessionIdx];
+        
         document.getElementById('q-text').innerText = w.en;
         document.getElementById('a-text').innerText = w.ru;
         document.getElementById('train-counter').innerText = `${this.sessionIdx + 1} / ${this.session.length}`;
-        document.getElementById('main-card').classList.remove('is-flipped');
+        
+        // Всегда показываем английское слово сначала
+        this.showQuestion();
+    },
+
+    toggleCard() {
+        if (this.isShowingAnswer) {
+            this.showQuestion();
+        } else {
+            this.showAnswer();
+        }
+    },
+
+    showQuestion() {
+        this.isShowingAnswer = false;
+        document.getElementById('card-label').innerText = 'ENGLISH';
+        document.getElementById('card-label').style.color = '#aaa';
+        document.getElementById('answer-section').style.display = 'none';
+        document.getElementById('card-hint').style.display = 'block';
+    },
+
+    showAnswer() {
+        this.isShowingAnswer = true;
+        document.getElementById('card-label').innerText = 'ПЕРЕВОД';
+        document.getElementById('card-label').style.color = 'var(--primary)';
+        document.getElementById('answer-section').style.display = 'block';
+        document.getElementById('card-hint').style.display = 'none';
     },
 
     handleTrain(known, e) {
@@ -154,6 +187,7 @@ const App = {
         }
 
         this.sessionIdx++;
+        this.isShowingAnswer = false;
         this.updateCard();
     }
 };
